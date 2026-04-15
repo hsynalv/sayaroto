@@ -1,0 +1,113 @@
+﻿@using sayaroto.Models
+@model Anasayfa
+
+@{
+    ViewBag.Title = "settings";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" href="~/Content/admin/css/admin-form.css" />
+}
+
+@if (Model!= null)
+{
+    <div class="page-content">
+        <div class="page-header">
+            <h1>
+            Anasayfa Ayarları
+            <small>Anasayfa içeriğini ve SEO ayarlarını düzenleyin.</small>
+            </h1>
+    </div>
+
+    @using (Html.BeginForm("settings", "Home", FormMethod.Post, new { enctype = "multipart/form-data", id = "homeform" }))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(x => x.ID)
+            @Html.HiddenFor(x => x.url)
+
+            <div class="row">
+                <div class="col-xs-12">
+            <div class="admin-card">
+                <h5>Sayfa Bilgileri</h5>
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-8 col-lg-10">
+                                    <div class="form-group">
+                                        <label>Adı <span class="red"><b>*</b></span></label>
+                                        @Html.TextBoxFor(x => x.Name, new { @class = "form-control", autocomplete = "off", required = "required" })
+                                    </div>
+                                </div>
+                                <div class="col-xs-6 col-sm-2 col-lg-1">
+                                    <div class="form-group center">
+                                        <label>Aktif mi?</label>
+                                        @Html.CheckBoxFor(x => x.isActive, new { @class = "form-control" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+            <div class="admin-card" style="margin-top:20px;">
+                <h5>SEO Ayarları</h5>
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <label>Sayfa Başlığı (Seo Title)</label>
+                                        @Html.TextBoxFor(x => x.m_title, new { @class = "form-control", autocomplete = "off" })
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                            <label>Sayfa Açıklama (Meta Description)</label>
+                            @Html.TextAreaFor(x => x.m_description, new { @class = "form-control", rows = 3 })
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                                        <label>Sayfa Anahtar Kelime (Meta Keywords)</label>
+                            @Html.TextAreaFor(x => x.m_keywords, new { @class = "form-control", rows = 2 })
+                                    </div>
+                                </div>
+                                <div class="col-xs-12">
+                                    <div class="form-group">
+                            <label>Orijinal Sayfa (Meta Canonical)</label>
+                                        @Html.TextBoxFor(x => x.m_canonicallink, new { @class = "form-control", autocomplete = "off" })
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+            <div class="admin-card" style="margin-top:20px;">
+                    <div class="row">
+                    <div class="col-xs-6">
+                        <a href="@Url.Action("index", "Home", new { area = "Admin" })" class="btn btn-default">
+                            <i class="fa-solid fa-arrow-left"></i> Vazgeç
+                        </a>
+                        </div>
+                    <div class="col-xs-6 text-right">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fa-solid fa-save"></i> Kaydet
+                        </button>
+                        </div>
+                    </div>
+                </div>
+
+        </div>
+    </div>
+            }
+            </div>
+        }
+
+@section scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItem = document.getElementById('menu-settings');
+            if (menuItem) {
+                menuItem.classList.add('active');
+                const menuLink = menuItem.querySelector('.menu-link');
+                if (menuLink) {
+                    menuLink.classList.add('active');
+                }
+            }
+        });
+    </script>
+}

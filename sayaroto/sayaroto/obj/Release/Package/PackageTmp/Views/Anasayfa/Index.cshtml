@@ -1,0 +1,281 @@
+﻿@using sayaroto.Models
+@using sayaroto.Helpers
+@model Anasayfa
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    
+    // Slider'ları ViewBag'den al
+    var sliders = ViewBag.Sliders as List<Slider>;
+    
+    // SEO için base URL
+    var baseUrl = SEOHelper.GetBaseUrl();
+    var currentUrl = baseUrl + "/";
+    var pageTitle = !string.IsNullOrEmpty(Model?.m_title) ? Model.m_title : "Sayar Oto - Engelli Otomobil Kullanma Aparatları";
+    var pageDescription = !string.IsNullOrEmpty(Model?.m_description) ? Model.m_description : "Sayar Oto ile artık engelliler de trafikte yer almaktadır. Engelli otomobil kullanma aparatları konusunda uzman ekibimizle hizmetinizdeyiz.";
+    var pageImage = baseUrl + "/Content/assets/img/logo.png";
+}
+
+@if (Model != null)
+{
+    //--- META START ---
+    if (Model.m_title != null)
+    {
+        ViewBag.Title = Model.m_title;
+    }
+    @section meta{
+        <meta name="description" content="@pageDescription">
+
+        @if (Model.m_keywords != null)
+        {
+            <link rel="keywords" content="@Model.m_keywords" />
+        }
+
+        @if (Model.m_canonicallink != null)
+        {
+            <link rel="canonical" href="@Model.m_canonicallink" />
+        }
+        else
+        {
+            <link rel="canonical" href="@currentUrl" />
+        }
+    }
+    
+    //--- OPEN GRAPH & SOCIAL ---
+    @section social{
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="@currentUrl">
+        <meta property="og:title" content="@pageTitle">
+        <meta property="og:description" content="@pageDescription">
+        <meta property="og:image" content="@pageImage">
+        <meta property="og:site_name" content="Sayar Oto">
+        <meta property="og:locale" content="tr_TR">
+    }
+    
+    //--- STRUCTURED DATA ---
+    @section structuredData{
+        <script type="application/ld+json">
+        @Html.Raw(SEOHelper.GetOrganizationSchema())
+        </script>
+        <script type="application/ld+json">
+        @Html.Raw(SEOHelper.GetLocalBusinessSchema())
+        </script>
+        <script type="application/ld+json">
+        @Html.Raw(SEOHelper.GetWebSiteSchema())
+        </script>
+    }
+    //--- META END ---
+
+<!--==================== MAIN-TWO ====================-->
+<section class="main-two">
+        @if (sliders != null && sliders.Any())
+        {
+            <div class="main-slider-two">
+                @foreach (var slider in sliders)
+                {
+                    <div class="main-slide-two">
+                        <div class="container">
+                            <div class="main-slide-item">
+                                @if (!string.IsNullOrEmpty(slider.SubTitle))
+                                {
+                                    <h2><span>@slider.SubTitle</span>@slider.Title</h2>
+                                }
+                                else
+                                {
+                                    <h2>@slider.Title</h2>
+                                }
+                                @if (!string.IsNullOrEmpty(slider.Tag))
+                                {
+                                    <div class="slide-tag">@slider.Tag</div>
+                                }
+                                <div class="slide-btn-cover">
+                                    @if (!string.IsNullOrEmpty(slider.Button1Text))
+                                    {
+                                        <a href="@(string.IsNullOrEmpty(slider.Button1Url) ? "#" : slider.Button1Url)" class="btn btn-yellow">@slider.Button1Text</a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(slider.Button2Text))
+                                    {
+                                        <a href="@(string.IsNullOrEmpty(slider.Button2Url) ? "#" : slider.Button2Url)" class="btn btn-border">@slider.Button2Text</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <!-- Varsayılan slider (slider yoksa) -->
+    <div class="main-slider-two">
+        <div class="main-slide-two">
+            <div class="container">
+                <div class="main-slide-item">
+                    <h2><span>Engelliler İçin</span>Özel Otomobil Aparatları</h2>
+                    <div class="slide-tag">#SayarOto</div>
+                    <div class="slide-btn-cover">
+                                <a href="@Url.Action("Index","Urunler")" class="btn btn-yellow">Ürünlerimiz</a>
+                                <a href="@Url.Action("Index","Hakkimizda")" class="btn btn-border">Hakkımızda</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+        }
+    <div class="main-arrow-cover">
+        <div class="container">
+            <div class="main-slide-arrow"></div>
+        </div>
+    </div>
+</section>
+<!--=================== MAIN-TWO END ===================-->
+<!--==================== S-ABOUT ====================-->
+    <div>
+
+        @{
+            Html.RenderAction("GetHakkimizda", "Hakkimizda");
+        }
+    </div>
+<!--================== S-ABOUTK END ==================-->
+<!--==================== S-GALLERY ====================-->
+<section class="s-gallery">
+    <div class="container">
+        <h2 class="title-line">Ürünlerimiz</h2>
+        <p class="slogan">Engellilerin araç kullanımını kolaylaştıran özel aparatlarımız</p>
+            <div class="row">
+                @{
+                    var products = ViewBag.Products as List<Urun>;
+                    var debugProducts = ViewBag.DebugProducts as List<Urun>;
+                }
+                @* Debug: Tüm ürünleri göster (geçici) *@
+                @if (debugProducts != null && debugProducts.Any() && (products == null || !products.Any()))
+                {
+                    <div class="col-12" style="background: #fff3cd; padding: 15px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                        <strong>⚠️ Debug Bilgisi:</strong> Toplam @debugProducts.Count ürün bulundu, ancak sadece @(products?.Count ?? 0) tanesi aktif.
+                        <ul style="margin-top: 10px; margin-bottom: 0;">
+                            @foreach (var p in debugProducts)
+                            {
+                                <li>@p.Title - Aktif: @(p.isActive ? "Evet" : "Hayır") - Silinmiş: @(p.isDelete ? "Evet" : "Hayır")</li>
+                            }
+            </ul>
+                    </div>
+                }
+                @if (products != null && products.Any())
+                {
+                    var index = 0;
+                    foreach (var item in products)
+                    {
+                        var carouselId = "home-product-" + index;
+                        var images = new[]
+                        {
+                            string.IsNullOrEmpty(item.Image1) ? null : Url.Content("~/Uploads/" + item.Image1),
+                            string.IsNullOrEmpty(item.Image2) ? null : Url.Content("~/Uploads/" + item.Image2),
+                            string.IsNullOrEmpty(item.Image3) ? null : Url.Content("~/Uploads/" + item.Image3)
+                        }.Where(x => x != null).ToList();
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="product-card">
+                                <div class="product-card-img">
+                                    @if (images.Any())
+                                    {
+                                        <div class="product-image-carousel" data-carousel="@carouselId">
+                                            <div class="carousel-inner">
+                                                @{
+                                                    var galleryName = "home-gallery" + index;
+                                                    var slideIndex = 0;
+                                                }
+                                                @foreach (var img in images)
+                                                {
+                                                    <div class="carousel-item">
+                                                        <a href="@img" data-fancybox="@galleryName">
+                                                            <img src="@img" alt="@item.Title" />
+                                </a>
+                            </div>
+                                                    slideIndex++;
+                                                }
+                                    </div>
+                                            @if (images.Count > 1)
+                                            {
+                                                <button class="carousel-controls prev" onclick="moveCarousel('@carouselId', -1)">
+                                                    <i class="fa fa-chevron-left"></i>
+                                                </button>
+                                                <button class="carousel-controls next" onclick="moveCarousel('@carouselId', 1)">
+                                                    <i class="fa fa-chevron-right"></i>
+                                                </button>
+                                                <div class="carousel-indicators">
+                                                    @for (int i = 0; i < images.Count; i++)
+                                                    {
+                                                        var isActive = i == 0 ? "active" : "";
+                                                        <button class="carousel-indicator @isActive" onclick="goToSlide('@carouselId', @i)"></button>
+                                                    }
+                            </div>
+                                            }
+                                    </div>
+                                    }
+                                    else
+                                    {
+                                        <img src="~/Content/assets/img/urun.jpg" alt="@item.Title" />
+                                    }
+                            </div>
+                                <div class="product-card-body">
+                                    <h4 class="product-title">@item.Title</h4>
+                                    @if (!string.IsNullOrEmpty(item.Description))
+                                    {
+                                        <div class="product-desc-wrapper">
+                                            <p class="product-desc" data-desc-id="home-desc-@index">@Html.Raw(item.Description)</p>
+                                            <button type="button" class="product-desc-toggle" data-target="home-desc-@index" style="display: none;">
+                                                <span class="toggle-text">Devamını Oku</span>
+                                            </button>
+                                    </div>
+                                    }
+                            </div>
+                        </div>
+                    </div>
+
+                        index++;
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center">
+                        <p class="text-muted">Henüz eklenmiş ürün bulunmuyor.</p>
+                </div>
+                }
+        </div>
+    </div>
+</section>
+<!--================== S-GALLERY END ==================-->
+<!--===================== S-VENUE =====================-->
+<section class="s-venue">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-sm-4">
+                <h2 class="title-line-left">Neredeyiz?</h2>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i>Topçular, No:49, Eyüp Sultan Blv<br>34055 Eyüpsultan/İstanbul</li>
+                    <li><i class="fas fa-phone"></i>0(212) 612-6565</li>
+                    <li><i class="fas fa-clock"></i>Pazartesi - Cuma: 08:30 - 18:00<br>Cumartesi: 08:30 - 15:00</li>
+                </ul>
+                <a href="contacts.html" class="btn btn-yellow">İletişime Geçin</a>
+            </div>
+            <div class="col-12 col-sm-8">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.3558123761263!2d28.92425973513218!3d41.03934745218376!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14caba73ac404c79%3A0x9d74177067d38a51!2sHAL%C4%B0S%20SAYAR%20ENGELL%C4%B0%20OTOMOB%C4%B0L%20KULLANMA%20APARATLARI!5e0!3m2!1str!2str!4v1765447519852!5m2!1str!2str" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+<!--=================== S-VENUE END ===================-->
+<!--================== S-LATEST-NEWS ==================-->
+<section class="s-latest-news">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h2 class="title-line">Engelliler İçin Güvenli ve Konforlu Çözümler</h2>
+                <p class="slogan">Hayatı kolaylaştıran özel aparatlarımızla yanınızdayız</p>
+            </div>
+        </div>
+    </div>
+</section>
+<!--================== S-LATEST-NEWS END ==================-->
+}

@@ -1,0 +1,170 @@
+@using sayaroto.Models
+@using sayaroto.TempData
+@model IEnumerable<ContactMessage>
+
+@{
+    ViewBag.Title = "İletişim Mesajları";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" href="~/Content/admin/css/admin-list.css" />
+    <style>
+        .message-row {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .message-row:hover {
+            background-color: #f8f9fa;
+        }
+        .message-row.unread {
+            background-color: #fff3cd;
+            font-weight: 600;
+        }
+        .message-row.unread:hover {
+            background-color: #ffeaa7;
+        }
+        .message-preview {
+            max-width: 300px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .badge-unread {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+    </style>
+}
+
+<div class="page-content">
+    <div class="page-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1>İletişim Mesajları</h1>
+            <small>İletişim formundan gelen tüm mesajları görüntüleyebilirsiniz.</small>
+        </div>
+        <div>
+            <span class="badge-unread">
+                <i class="fa-solid fa-envelope"></i> 
+                @(Model != null ? Model.Count(x => !x.IsRead) : 0) Okunmamış
+            </span>
+        </div>
+    </div>
+
+    @if (ViewBag.message != null)
+    {
+        var msg = (sayaroto.TempData.message)ViewBag.message;
+        if (msg.ismessage || !string.IsNullOrEmpty(msg.info))
+        {
+            <div class="alert alert-@msg.style">
+                <strong>@msg.alert</strong> @Html.Raw(msg.info)
+            </div>
+        }
+    }
+
+    <div class="admin-card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">ID</th>
+                        <th>Ad Soyad</th>
+                        <th>E-posta</th>
+                        <th>Telefon</th>
+                        <th>Mesaj Önizleme</th>
+                        <th style="width:150px;">Tarih</th>
+                        <th style="width:100px;">Durum</th>
+                        <th style="width:120px;" class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            var rowClass = !item.IsRead ? "message-row unread" : "message-row";
+                            <tr class="@rowClass" onclick="window.location='@Url.Action("Details", "ContactMessages", new { area = "Admin", id = item.ID })'">
+                                <td>@item.ID</td>
+                                <td>
+                                    <strong>@item.Name</strong>
+                                    @if (!string.IsNullOrEmpty(item.LastName))
+                                    {
+                                        <span>@item.LastName</span>
+                                    }
+                                </td>
+                                <td>
+                                    <a href="mailto:@item.Email">@item.Email</a>
+                                </td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Phone))
+                                    {
+                                        <a href="tel:@item.Phone">@item.Phone</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">-</span>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="message-preview" title="@item.Message">
+                                        @(item.Message.Length > 50 ? item.Message.Substring(0, 50) + "..." : item.Message)
+                                    </div>
+                                </td>
+                                <td>
+                                    <small>@item.addDateTime.ToString("dd.MM.yyyy HH:mm")</small>
+                                </td>
+                                <td>
+                                    @if (item.IsRead)
+                                    {
+                                        <span class="label label-success">Okundu</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge-unread">Okunmadı</span>
+                                    }
+                                </td>
+                                <td class="text-center" onclick="event.stopPropagation();">
+                                    <a href="@Url.Action("Details", "ContactMessages", new { area = "Admin", id = item.ID })" class="btn btn-xs btn-primary">
+                                        <i class="fa-solid fa-eye"></i> Görüntüle
+                                    </a>
+                                    <form method="post" action="@Url.Action("Delete", "ContactMessages", new { area = "Admin", id = item.ID })" style="display:inline;" onsubmit="return confirm('Bu mesajı silmek istediğinize emin misiniz?');">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-xs btn-danger">
+                                            <i class="fa-solid fa-trash"></i> Sil
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted">Henüz mesaj bulunmuyor.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuItem = document.getElementById('menu-contact');
+            if (menuItem) {
+                menuItem.classList.add('open');
+                const menuLink = menuItem.querySelector('.menu-link');
+                if (menuLink) {
+                    menuLink.classList.add('active');
+                }
+            }
+        });
+    </script>
+}
+

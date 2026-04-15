@@ -1,0 +1,150 @@
+@using sayaroto.Models
+@using sayaroto.TempData
+@model Slider
+
+@{
+    ViewBag.Title = "Slider Güncelle";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+@section css {
+    <link rel="stylesheet" href="~/Content/admin/css/admin-form.css" />
+}
+
+<div class="page-content">
+    <div class="page-header">
+        <h1>
+            Slider Güncelle
+            <small>Seçili slider'ı düzenleyin.</small>
+        </h1>
+    </div>
+
+    @if (ViewBag.message != null)
+    {
+        message msg = ViewBag.message as message;
+        if (msg != null && msg.success)
+        {
+            <div class="alert alert-@msg.style" style="margin-bottom: 20px;">
+                <strong>@msg.alert!</strong> @Html.Raw(msg.info)
+            </div>
+        }
+    }
+
+    @using (Html.BeginForm("Update", "Slider", FormMethod.Post, new { @area = "Admin" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(x => x.ID)
+
+        <div class="row">
+            <div class="col-12">
+
+                <div class="col-12">
+                    <div class="admin-card">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-8 col-lg-10">
+                                <div class="form-group">
+                                    <label>Başlık <span class="red"><b>*</b></span></label>
+                                    @Html.TextBoxFor(x => x.Title, new { @class = "form-control", autocomplete = "off", required = "required", placeholder = "Özel Otomobil Aparatları" })
+                                    <span class="help-block">Ana başlık metni</span>
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-2 col-lg-1">
+                                <div class="form-group center">
+                                    <label>Aktif mi?</label>
+                                    @Html.CheckBoxFor(x => x.isActive, new { @class = "form-control" })
+                                </div>
+                            </div>
+                            <div class="col-xs-6 col-sm-2 col-lg-1">
+                                <div class="form-group">
+                                    <label>Sıra No</label>
+                                    @Html.TextBoxFor(x => x.OrderNo, new { @class = "form-control", type = "number", min = "1" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12" style="margin-top:20px;">
+                    <div class="admin-card">
+                        <h5>Slider İçeriği</h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>Alt Başlık (Span içindeki kısım)</label>
+                                    @Html.TextBoxFor(x => x.SubTitle, new { @class = "form-control", placeholder = "Engelliler İçin" })
+                                    <span class="help-block">Başlığın üstündeki küçük metin</span>
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>Etiket (Tag)</label>
+                                    @Html.TextBoxFor(x => x.Tag, new { @class = "form-control", placeholder = "#SayarOto" })
+                                    <span class="help-block">Slider etiketi (örn: #SayarOto)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12" style="margin-top:20px;">
+                    <div class="admin-card">
+                        <h5>Butonlar</h5>
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>1. Buton Metni</label>
+                                    @Html.TextBoxFor(x => x.Button1Text, new { @class = "form-control", placeholder = "Ürünlerimiz" })
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>1. Buton URL</label>
+                                    @Html.TextBoxFor(x => x.Button1Url, new { @class = "form-control", placeholder = "/urunler" })
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>2. Buton Metni</label>
+                                    @Html.TextBoxFor(x => x.Button2Text, new { @class = "form-control", placeholder = "Hakkımızda" })
+                                </div>
+                            </div>
+                            <div class="col-xs-12 col-sm-6">
+                                <div class="form-group">
+                                    <label>2. Buton URL</label>
+                                    @Html.TextBoxFor(x => x.Button2Url, new { @class = "form-control", placeholder = "/hakkimizda" })
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-12" style="margin-top:20px; margin-bottom:20px;">
+                    <div class="admin-card">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <a href="@Url.Action("Index", "Slider", new { area = "Admin" })" class="btn btn-default">
+                                    <i class="fa-solid fa-arrow-left"></i> Geri Dön
+                                </a>
+                            </div>
+                            <div class="col-xs-6 text-right">
+                                <button type="submit" class="btn btn-success">
+                                    <i class="fa-solid fa-save"></i> Güncelle
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        $("#menu-slider").addClass("active");
+    </script>
+}
+
+
+
