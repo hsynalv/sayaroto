@@ -1,0 +1,26 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Site Ayarları{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-header"><h1>Site Ayarları</h1></div>
+<form method="post" action="/Admin/SiteSettings/Index" enctype="multipart/form-data" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div class="form-group"><label>Logo (dosya)</label>
+    {% if model.LogoPath %}<div><img src="{{ model.LogoPath|media_href }}" alt="logo" style="max-height:48px;margin-bottom:8px;" /></div>{% endif %}
+    <input type="file" name="LogoFile" class="form-control" accept="image/*" /></div>
+  <div class="form-group"><label>LogoAltText</label><input name="LogoAltText" class="form-control" value="{{ model.LogoAltText or '' }}" /></div>
+  <div class="form-group"><label>Favicon (dosya, site kökü)</label>
+    {% if model.FaviconPath %}<div><a href="{{ model.FaviconPath|media_href }}" target="_blank">{{ model.FaviconPath }}</a></div>{% endif %}
+    <input type="file" name="FaviconFile" class="form-control" /></div>
+  <div class="form-group"><label>FooterText</label><textarea name="FooterText" class="form-control" rows="2">{{ model.FooterText or '' }}</textarea></div>
+  <div class="form-group"><label>CopyrightText</label><input name="CopyrightText" class="form-control" value="{{ model.CopyrightText or '' }}" /></div>
+  <div class="form-group"><label>FacebookUrl</label><input name="FacebookUrl" class="form-control" value="{{ model.FacebookUrl or '' }}" /></div>
+  <div class="form-group"><label>InstagramUrl</label><input name="InstagramUrl" class="form-control" value="{{ model.InstagramUrl or '' }}" /></div>
+  <div class="form-group"><label>TwitterUrl</label><input name="TwitterUrl" class="form-control" value="{{ model.TwitterUrl or '' }}" /></div>
+  <div class="form-group"><label>LinkedInUrl</label><input name="LinkedInUrl" class="form-control" value="{{ model.LinkedInUrl or '' }}" /></div>
+  <div class="form-group"><label>YouTubeUrl</label><input name="YouTubeUrl" class="form-control" value="{{ model.YouTubeUrl or '' }}" /></div>
+  <div class="form-group"><label>WhatsAppNumber</label><input name="WhatsAppNumber" class="form-control" value="{{ model.WhatsAppNumber or '' }}" /></div>
+  <div class="form-group"><label>GoogleAnalyticsCode</label><textarea name="GoogleAnalyticsCode" class="form-control" rows="3">{{ model.GoogleAnalyticsCode or '' }}</textarea></div>
+  <button type="submit" class="btn btn-success">Kaydet</button>
+</form></div>
+{% endblock %}

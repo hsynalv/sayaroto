@@ -1,0 +1,30 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}İletişim Ayarları{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-header"><h1>İletişim sayfası</h1></div>
+<form method="post" action="/Admin/Contact/settings" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <input type="hidden" name="ID" value="{{ model.ID }}" />
+  <div class="form-group"><label>Ad</label><input name="Name" class="form-control" value="{{ model.Name or '' }}" /></div>
+  <input type="hidden" name="isActive" value="false" /><div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Aktif</label></div>
+  <div class="form-group"><label>m_title</label><input name="m_title" class="form-control" value="{{ model.m_title or '' }}" /></div>
+  <div class="form-group"><label>m_description</label><textarea name="m_description" class="form-control" rows="2">{{ model.m_description or '' }}</textarea></div>
+  <div class="form-group"><label>m_keywords</label><textarea name="m_keywords" class="form-control" rows="2">{{ model.m_keywords or '' }}</textarea></div>
+  <div class="form-group"><label>m_canonicallink</label><input name="m_canonicallink" class="form-control" value="{{ model.m_canonicallink or '' }}" /></div>
+  <div class="form-group"><label>FormTitle</label><input name="FormTitle" class="form-control" value="{{ model.FormTitle or '' }}" /></div>
+  <div class="form-group"><label>AddressTitle</label><input name="AddressTitle" class="form-control" value="{{ model.AddressTitle or '' }}" /></div>
+  <div class="form-group"><label>Address</label><textarea name="Address" class="form-control" rows="2">{{ model.Address or '' }}</textarea></div>
+  <div class="form-group"><label>PhoneTitle</label><input name="PhoneTitle" class="form-control" value="{{ model.PhoneTitle or '' }}" /></div>
+  <div class="form-group"><label>Phone1</label><input name="Phone1" class="form-control" value="{{ model.Phone1 or '' }}" /></div>
+  <div class="form-group"><label>Phone2</label><input name="Phone2" class="form-control" value="{{ model.Phone2 or '' }}" /></div>
+  <div class="form-group"><label>Phone3</label><input name="Phone3" class="form-control" value="{{ model.Phone3 or '' }}" /></div>
+  <div class="form-group"><label>Phone4</label><input name="Phone4" class="form-control" value="{{ model.Phone4 or '' }}" /></div>
+  <div class="form-group"><label>WorkingHoursTitle</label><input name="WorkingHoursTitle" class="form-control" value="{{ model.WorkingHoursTitle or '' }}" /></div>
+  <div class="form-group"><label>WorkingHours1</label><input name="WorkingHours1" class="form-control" value="{{ model.WorkingHours1 or '' }}" /></div>
+  <div class="form-group"><label>WorkingHours2</label><input name="WorkingHours2" class="form-control" value="{{ model.WorkingHours2 or '' }}" /></div>
+  <div class="form-group"><label>WorkingHours3</label><input name="WorkingHours3" class="form-control" value="{{ model.WorkingHours3 or '' }}" /></div>
+  <div class="form-group"><label>MapEmbedUrl</label><textarea name="MapEmbedUrl" class="form-control" rows="3">{{ model.MapEmbedUrl or '' }}</textarea></div>
+  <button type="submit" class="btn btn-success">Kaydet</button>
+</form></div>
+{% endblock %}

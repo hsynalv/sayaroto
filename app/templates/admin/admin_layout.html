@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <title>{% block title %}Admin{% endblock %} | Sayar Oto Yönetim</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/Content/admin/img/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="/Content/admin/css/bootstrap.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.2.1/css/all.css">
+    <link rel="stylesheet" href="/Content/admin/css/ace-fonts.css" />
+    <link rel="stylesheet" href="/Content/admin/css/ace.css" class="ace-main-stylesheet" id="main-ace-style" />
+    <link rel="stylesheet" href="/Content/admin/css/admin-custom.css" />
+    {% block css %}{% endblock %}
+</head>
+<body class="admin-layout">
+<div id="navbar" class="navbar">
+  <div class="navbar-container" id="navbar-container">
+    <div class="admin-nav-left">
+      <button type="button" class="navbar-toggle menu-toggler pull-left" id="menu-toggler" data-target="#sidebar"><span class="sr-only">Menü</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span></button>
+      <a href="/Admin/Home/Index" class="admin-brand"><i class="fa-solid fa-gauge-high"></i><div class="admin-brand-text"><span>Sayar Oto Admin</span><span class="sub">Yönetim Paneli</span></div></a>
+    </div>
+    <div class="admin-nav-right">
+      <a href="/Admin/Login/ChangePassword" class="admin-user" style="text-decoration:none;color:inherit;"><i class="fa-regular fa-circle-user"></i><span>{{ session.get('AdminUsername','Yönetici') }}</span></a>
+      <a href="/Admin/Login/Logout" class="admin-logout-btn"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Çıkış</span></a>
+    </div>
+  </div>
+</div>
+<div class="main-container" id="main-container">
+  <aside id="sidebar" class="admin-sidebar">
+    <div class="sidebar-header"><a href="/Admin/Home/Index" class="admin-logo-box"><img src="/Content/assets/img/logo.png" alt="Logo" /></a></div>
+    <nav class="sidebar-nav"><ul class="sidebar-menu">
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-house"></i><span>Anasayfa</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/Home/Index" class="submenu-link">Dashboard</a></li><li><a href="/Admin/Home/settings" class="submenu-link">Anasayfa Ayarları</a></li></ul></li>
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-images"></i><span>Slider</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/Slider/Index" class="submenu-link">Slider Listesi</a></li><li><a href="/Admin/Slider/Add" class="submenu-link">Slider Ekle</a></li></ul></li>
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-circle-info"></i><span>Hakkımızda</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/About/settings" class="submenu-link">Hakkımızda Ayarları</a></li></ul></li>
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-boxes-stacked"></i><span>Ürünler</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/Products/Index" class="submenu-link">Ürün Listesi</a></li><li><a href="/Admin/Products/Add" class="submenu-link">Ürün Ekle</a></li><li><a href="/Admin/Products/Settings" class="submenu-link">Sayfa Ayarları</a></li></ul></li>
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-phone"></i><span>İletişim</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/ContactMessages/Index" class="submenu-link">Mesajlar</a></li><li><a href="/Admin/Contact/settings" class="submenu-link">İletişim Ayarları</a></li><li><a href="/Admin/Contact/MailSettings" class="submenu-link">Mail Ayarları</a></li></ul></li>
+      <li class="menu-item has-submenu"><a href="#" class="menu-link menu-toggle"><i class="menu-icon fa-solid fa-cog"></i><span>Ayarlar</span><i class="menu-arrow fa-solid fa-chevron-down"></i></a>
+        <ul class="submenu"><li><a href="/Admin/SiteSettings/Index" class="submenu-link">Site Ayarları</a></li><li><a href="/Admin/Login/ChangePassword" class="submenu-link">Hesap</a></li></ul></li>
+      <li class="menu-item"><a href="/" target="_blank" class="menu-link menu-link-view"><i class="fa-solid fa-eye"></i><span>Siteyi Görüntüle</span></a></li>
+    </ul></nav>
+    <div class="sidebar-footer"><button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn"><i class="fa-solid fa-angle-double-left"></i></button></div>
+  </aside>
+  <div class="main-content"><div class="main-content-inner">
+    {% if message is defined and message and message.get('info') %}
+    <div class="message-warning"><div class="alert alert-block alert-{{ message.style }}"><b>{{ message.alert }}</b> {{ message.info|safe }}</div></div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div></div>
+</div>
+<script src="/Content/admin/js/jquery.js"></script>
+<script src="/Content/admin/js/bootstrap.js"></script>
+<script src="/Content/admin/js/ace/ace.js"></script>
+<script src="/Content/admin/js/ace/ace.sidebar.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

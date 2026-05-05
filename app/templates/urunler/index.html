@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% from "_macros_products.html" import product_card %}
+{% set ps = page_settings %}
+{% set bu = seo_base() %}
+{% set current = bu + '/Urunler' %}
+{% set page_title = (ps.m_title if ps and ps.m_title else 'Ürünlerimiz') %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta %}
+{% if ps and ps.m_description %}<meta name="description" content="{{ ps.m_description|e }}">{% else %}<meta name="description" content="Engellilerin araç kullanımını kolaylaştıran özel aparatlarımız.">{% endif %}
+{% if ps and ps.m_keywords %}<link rel="keywords" content="{{ ps.m_keywords|e }}" />{% endif %}
+{% if ps and ps.m_canonicallink %}<link rel="canonical" href="{{ ps.m_canonicallink|e }}" />{% else %}<link rel="canonical" href="{{ current|e }}" />{% endif %}
+{% endblock %}
+{% block social %}
+<meta property="og:type" content="website"><meta property="og:url" content="{{ current|e }}">
+<meta property="og:title" content="{{ page_title|e }}"><meta property="og:description" content="{{ (ps.m_description if ps and ps.m_description else '')|e }}">
+<meta property="og:image" content="{{ bu }}/Content/assets/img/logo.png"><meta property="og:site_name" content="Sayar Oto">
+{% endblock %}
+{% block structuredData %}
+<script type="application/ld+json">{{ seo_breadcrumb(['Anasayfa|' + bu, 'Ürünlerimiz|' + current])|safe }}</script>
+{% endblock %}
+{% block content %}
+{% if ps and ps.HeroImage %}
+<div class="page-title" style="background-image: url({{ ps.HeroImage|media_href|tojson }}); background-size: cover; background-position: center;">
+{% else %}
+<div class="page-title" style="background-image: linear-gradient(334.93deg, #23033C -57.5%, #B41D22 87.13%);">
+{% endif %}
+  <div class="mask mask-page"></div><div class="container">
+    <h1 class="title-line-left">{{ ps.HeroTitle if ps and ps.HeroTitle else 'Ürünlerimiz' }}</h1>
+    <div class="breadcrumbs"><ul><li><a href="{{ url_for('public.anasayfa_index') }}">Anasayfa</a></li><li>{{ ps.HeroTitle if ps and ps.HeroTitle else 'Ürünlerimiz' }}</li></ul></div>
+  </div>
+</div>
+<section class="s-gallery page-gallery"><div class="container"><div class="row">
+  {% if products %}
+    {% for item in products %}{{ product_card(item, loop.index0, 'product') }}{% endfor %}
+  {% else %}
+  <div class="col-12 text-center"><p class="text-muted">Henüz eklenmiş ürün bulunmuyor.</p></div>
+  {% endif %}
+</div></div></section>
+{% endblock %}

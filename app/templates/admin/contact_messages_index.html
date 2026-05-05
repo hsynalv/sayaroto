@@ -1,0 +1,23 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}İletişim Mesajları{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-list.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-header"><h1>Mesajlar</h1></div>
+<div class="admin-card table-responsive">
+  <table class="table"><thead><tr><th>Tarih</th><th>Ad</th><th>E-posta</th><th>Okundu</th><th></th></tr></thead>
+  <tbody>
+    {% for m in messages %}
+    <tr class="{% if not m.IsRead %}info{% endif %}">
+      <td>{{ m.addDateTime }}</td><td>{{ m.Name }} {{ m.LastName or '' }}</td><td>{{ m.Email }}</td><td>{% if m.IsRead %}Evet{% else %}Hayır{% endif %}</td>
+      <td>
+        <a class="btn btn-xs btn-primary" href="/Admin/ContactMessages/Details/{{ m.ID }}">Detay</a>
+        <form method="post" action="/Admin/ContactMessages/Delete/{{ m.ID }}" style="display:inline;" onsubmit="return confirm('Silinsin mi?');">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="btn btn-xs btn-danger">Sil</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}<tr><td colspan="5">Kayıt yok</td></tr>{% endfor %}
+  </tbody></table>
+</div></div>
+{% endblock %}

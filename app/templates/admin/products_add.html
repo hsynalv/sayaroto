@@ -1,0 +1,17 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Ürün Ekle{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><h1>Yeni Ürün</h1>
+<form method="post" action="/Admin/Products/Add" enctype="multipart/form-data" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div class="form-group"><label>Başlık</label><input name="Title" class="form-control" required /></div>
+  <input type="hidden" name="isActive" value="false" /><div class="form-group"><label><input type="checkbox" name="isActive" value="true" checked /> Aktif</label></div>
+  <div class="form-group"><label>Sıra</label><input type="number" name="OrderNo" class="form-control" value="{{ model.OrderNo }}" /></div>
+  <div class="form-group"><label>Açıklama</label><textarea name="Description" class="form-control" rows="5"></textarea></div>
+  <div class="form-group"><label>Görsel 1</label><input type="file" name="Image1" class="form-control" accept="image/*" /></div>
+  <div class="form-group"><label>Görsel 2</label><input type="file" name="Image2" class="form-control" accept="image/*" /></div>
+  <div class="form-group"><label>Görsel 3</label><input type="file" name="Image3" class="form-control" accept="image/*" /></div>
+  <button class="btn btn-success" type="submit">Kaydet</button>
+</form></div>
+{% endblock %}

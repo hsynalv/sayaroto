@@ -1,0 +1,45 @@
+{% macro product_card(item, index, prefix) %}
+{% set ns = namespace(imgs=[]) %}
+{% for x in [item.Image1, item.Image2, item.Image3] %}
+  {% if x %}{% set ns.imgs = ns.imgs + [x|media_href] %}{% endif %}
+{% endfor %}
+{% set carousel_id = prefix ~ '-' ~ index %}
+<div class="col-12 col-sm-6 col-lg-4">
+  <div class="product-card">
+    <div class="product-card-img">
+      {% if ns.imgs %}
+      <div class="product-image-carousel" data-carousel="{{ carousel_id }}">
+        <div class="carousel-inner">
+          {% set gallery = prefix ~ '-gallery' ~ index %}
+          {% for img in ns.imgs %}
+          <div class="carousel-item">
+            <a href="{{ img }}" data-fancybox="{{ gallery }}"><img src="{{ img }}" alt="{{ item.Title or '' }}" /></a>
+          </div>
+          {% endfor %}
+        </div>
+        {% if ns.imgs|length > 1 %}
+        <button class="carousel-controls prev" onclick="moveCarousel('{{ carousel_id }}', -1)"><i class="fa fa-chevron-left"></i></button>
+        <button class="carousel-controls next" onclick="moveCarousel('{{ carousel_id }}', 1)"><i class="fa fa-chevron-right"></i></button>
+        <div class="carousel-indicators">
+          {% for i in range(ns.imgs|length) %}
+          <button class="carousel-indicator {{ 'active' if i==0 else '' }}" onclick="goToSlide('{{ carousel_id }}', {{ i }})"></button>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      {% else %}
+      <img src="/Content/assets/img/urun.jpg" alt="{{ item.Title or '' }}" />
+      {% endif %}
+    </div>
+    <div class="product-card-body">
+      <h4 class="product-title">{{ item.Title }}</h4>
+      {% if item.Description %}
+      <div class="product-desc-wrapper">
+        <p class="product-desc" data-desc-id="{{ prefix }}-desc-{{ index }}">{{ item.Description|safe }}</p>
+        <button type="button" class="product-desc-toggle" data-target="{{ prefix }}-desc-{{ index }}" style="display: none;"><span class="toggle-text">Devamını Oku</span></button>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endmacro %}

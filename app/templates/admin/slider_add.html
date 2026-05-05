@@ -1,0 +1,19 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Slider Ekle{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><h1>Yeni Slider</h1>
+<form method="post" action="/Admin/Slider/Add" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div class="form-group"><label>Başlık</label><input name="Title" class="form-control" required /></div>
+  <div class="form-group"><label>Alt başlık</label><input name="SubTitle" class="form-control" /></div>
+  <div class="form-group"><label>Tag</label><input name="Tag" class="form-control" /></div>
+  <div class="form-group"><label>Arka plan görseli (URL)</label><input name="url" class="form-control" placeholder="/Uploads/dosya.jpg veya https://..." value="{{ model.url or '' }}" /></div>
+  <div class="form-group"><label>Buton1</label><input name="Button1Text" class="form-control" /><input name="Button1Url" class="form-control" placeholder="URL" /></div>
+  <div class="form-group"><label>Buton2</label><input name="Button2Text" class="form-control" /><input name="Button2Url" class="form-control" placeholder="URL" /></div>
+  <div class="form-group"><label>Sıra</label><input type="number" name="OrderNo" class="form-control" value="{{ model.OrderNo }}" /></div>
+  <input type="hidden" name="isActive" value="false" />
+  <div class="form-group"><label><input type="checkbox" name="isActive" value="true" checked /> Aktif</label></div>
+  <button class="btn btn-success" type="submit">Kaydet</button>
+</form></div>
+{% endblock %}

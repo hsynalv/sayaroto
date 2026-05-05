@@ -1,0 +1,63 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Hakkımızda Ayarları{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-header"><h1>Hakkımızda</h1></div>
+<form method="post" action="/Admin/About/settings" enctype="multipart/form-data" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <input type="hidden" name="ID" value="{{ model.ID }}" />
+  <h5>Genel</h5>
+  <div class="form-group"><label>Ad (sayfa)</label><input name="Name" class="form-control" value="{{ model.Name or '' }}" /></div>
+  <input type="hidden" name="isActive" value="false" /><div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Aktif</label></div>
+  <div class="form-group"><label>m_title</label><input name="m_title" class="form-control" value="{{ model.m_title or '' }}" /></div>
+  <div class="form-group"><label>m_description</label><textarea name="m_description" class="form-control" rows="2">{{ model.m_description or '' }}</textarea></div>
+  <div class="form-group"><label>m_keywords</label><textarea name="m_keywords" class="form-control" rows="2">{{ model.m_keywords or '' }}</textarea></div>
+  <div class="form-group"><label>m_canonicallink</label><input name="m_canonicallink" class="form-control" value="{{ model.m_canonicallink or '' }}" /></div>
+  <h5 style="margin-top:24px;">Hero</h5>
+  <div class="form-group"><label>HeroTitle</label><input name="HeroTitle" class="form-control" value="{{ model.HeroTitle or '' }}" /></div>
+  <div class="form-group"><label>HeroSubTitle</label><input name="HeroSubTitle" class="form-control" value="{{ model.HeroSubTitle or '' }}" /></div>
+  <div class="form-group"><label>HeroDescription</label><textarea name="HeroDescription" class="form-control" rows="3">{{ model.HeroDescription or '' }}</textarea></div>
+  <div class="form-group"><label>HeroImage {% if model.HeroImage %}<img src="{{ model.HeroImage|media_href }}" style="max-height:50px;vertical-align:middle;margin-left:8px;" />{% endif %}</label><input type="file" name="HeroImage" class="form-control" accept="image/*" /></div>
+  <div class="form-group"><label>MissionTitle</label><input name="MissionTitle" class="form-control" value="{{ model.MissionTitle or '' }}" /></div>
+  <div class="form-group"><label>MissionText</label><textarea name="MissionText" class="form-control" rows="3">{{ model.MissionText or '' }}</textarea></div>
+  <h5 style="margin-top:24px;">Tarihçe</h5>
+  <div class="form-group"><label>HistoryTitle</label><input name="HistoryTitle" class="form-control" value="{{ model.HistoryTitle or '' }}" /></div>
+  <div class="form-group"><label>HistoryDescription</label><textarea name="HistoryDescription" class="form-control" rows="3">{{ model.HistoryDescription or '' }}</textarea></div>
+  <div class="form-group"><label>HistoryImage {% if model.HistoryImage %}<img src="{{ model.HistoryImage|media_href }}" style="max-height:50px;vertical-align:middle;margin-left:8px;" />{% endif %}</label><input type="file" name="HistoryImage" class="form-control" accept="image/*" /></div>
+  <h5 style="margin-top:24px;">Zaman çizelgesi</h5>
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-sm-6"><label>TimelineItem1Title</label><input name="TimelineItem1Title" class="form-control" value="{{ model.TimelineItem1Title or '' }}" /></div>
+    <div class="col-sm-6"><label>TimelineItem1Description</label><textarea name="TimelineItem1Description" class="form-control" rows="2">{{ model.TimelineItem1Description or '' }}</textarea></div>
+  </div>
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-sm-6"><label>TimelineItem2Title</label><input name="TimelineItem2Title" class="form-control" value="{{ model.TimelineItem2Title or '' }}" /></div>
+    <div class="col-sm-6"><label>TimelineItem2Description</label><textarea name="TimelineItem2Description" class="form-control" rows="2">{{ model.TimelineItem2Description or '' }}</textarea></div>
+  </div>
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-sm-6"><label>TimelineItem3Title</label><input name="TimelineItem3Title" class="form-control" value="{{ model.TimelineItem3Title or '' }}" /></div>
+    <div class="col-sm-6"><label>TimelineItem3Description</label><textarea name="TimelineItem3Description" class="form-control" rows="2">{{ model.TimelineItem3Description or '' }}</textarea></div>
+  </div>
+  <div class="row" style="margin-bottom:12px;">
+    <div class="col-sm-6"><label>TimelineItem4Title</label><input name="TimelineItem4Title" class="form-control" value="{{ model.TimelineItem4Title or '' }}" /></div>
+    <div class="col-sm-6"><label>TimelineItem4Description</label><textarea name="TimelineItem4Description" class="form-control" rows="2">{{ model.TimelineItem4Description or '' }}</textarea></div>
+  </div>
+  <h5 style="margin-top:24px;">İstatistikler</h5>
+  <div class="row" style="margin-bottom:8px;">
+    <div class="col-sm-3"><label>Stat1Value</label><input name="Stat1Value" class="form-control" value="{{ model.Stat1Value or '' }}" /></div>
+    <div class="col-sm-9"><label>Stat1Label</label><input name="Stat1Label" class="form-control" value="{{ model.Stat1Label or '' }}" /></div>
+  </div>
+  <div class="row" style="margin-bottom:8px;">
+    <div class="col-sm-3"><label>Stat2Value</label><input name="Stat2Value" class="form-control" value="{{ model.Stat2Value or '' }}" /></div>
+    <div class="col-sm-9"><label>Stat2Label</label><input name="Stat2Label" class="form-control" value="{{ model.Stat2Label or '' }}" /></div>
+  </div>
+  <div class="row" style="margin-bottom:8px;">
+    <div class="col-sm-3"><label>Stat3Value</label><input name="Stat3Value" class="form-control" value="{{ model.Stat3Value or '' }}" /></div>
+    <div class="col-sm-9"><label>Stat3Label</label><input name="Stat3Label" class="form-control" value="{{ model.Stat3Label or '' }}" /></div>
+  </div>
+  <div class="row" style="margin-bottom:8px;">
+    <div class="col-sm-3"><label>Stat4Value</label><input name="Stat4Value" class="form-control" value="{{ model.Stat4Value or '' }}" /></div>
+    <div class="col-sm-9"><label>Stat4Label</label><input name="Stat4Label" class="form-control" value="{{ model.Stat4Label or '' }}" /></div>
+  </div>
+  <button type="submit" class="btn btn-success" style="margin-top:16px;">Kaydet</button>
+</form></div>
+{% endblock %}

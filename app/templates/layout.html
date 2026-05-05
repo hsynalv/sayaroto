@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}{{ page_title|default('Sayar Oto') }}{% endblock %}</title>
+    {% block meta %}{% endblock %}
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="author" content="Sayar Oto">
+    <meta name="robots" content="index, follow">
+    {% set ss = g.site_settings %}
+    {% set fav = ss.FaviconPath if ss and ss.FaviconPath else 'Content/assets/img/favicon.png' %}
+    <link rel="shortcut icon" href="{{ fav|media_href }}">
+    {% if ss and ss.GoogleAnalyticsCode %}
+    {{ ss.GoogleAnalyticsCode|safe }}
+    {% endif %}
+    {% block social %}{% endblock %}
+    {% block structuredData %}{% endblock %}
+    <link rel="stylesheet" href="/Content/assets/css/slick.min.css">
+    <link rel="stylesheet" href="/Content/assets/css/bootstrap-grid.css">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.2/css/all.css" integrity="sha384-oS3vJWv+0UjzBfQzYUhtDYW+Pj2yciDJxpsK1OYPAYjqT085Qq/1cq5FLXAZQ7Ay" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.css" />
+    <link rel="stylesheet" href="/Content/assets/css/style.css">
+</head>
+<body>
+    <header class="header-two">
+        <div class="header-two-top">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 col-md-3 col-lg-2 logo-two-cover">
+                        <a href="{{ url_for('public.anasayfa_index') }}" class="logo-footer">
+                            {% set logo = ss.LogoPath if ss and ss.LogoPath else 'Content/assets/img/logo.png' %}
+                            {% set alt = ss.LogoAltText if ss and ss.LogoAltText else 'Sayar Oto Logo' %}
+                            <img src="{{ logo|media_href }}" alt="{{ alt }}">
+                        </a>
+                    </div>
+                    <div class="col-12 col-md-9 col-lg-10 header-top-right">
+                        <div class="header-top-info-row">
+                            <div class="header-top-info">
+                                <ul class="header-two-phone header-cont">
+                                    <li><a href="tel:02126126565"><i class="fas fa-phone"></i>0(212) 612-6565</a></li>
+                                </ul>
+                            </div>
+                            <div class="header-top-info">
+                                <ul class="header-two-adr header-cont">
+                                    <li><a href="{{ url_for('public.iletisim_index') }}"><i class="fas fa-map-marker-alt"></i>Eyüp / İstanbul</a></li>
+                                </ul>
+                            </div>
+                            <div class="header-two-btn">
+                                <a href="{{ url_for('public.urunler_index') }}" class="btn">Tüm Ürünlerimiz</a>
+                            </div>
+                        </div>
+                        <div class="header-menu header-menu-two">
+                            <div class="row">
+                                <div class="col-12">
+                                    <button class="menu-toggle" type="button" aria-label="Menüyü aç/kapat" aria-expanded="false" aria-controls="primary-menu">
+                                        <span></span><span></span><span></span>
+                                    </button>
+                                    <nav class="nav-menu" id="primary-menu">
+                                        <ul class="nav-list">
+                                            <li><a href="{{ url_for('public.anasayfa_index') }}">Anasayfa</a></li>
+                                            <li><a href="{{ url_for('public.hakkimizda_index') }}">Hakkımızda</a></li>
+                                            <li><a href="{{ url_for('public.urunler_index') }}">Ürünlerimiz</a></li>
+                                            <li><a href="{{ url_for('public.iletisim_index') }}">İletişim</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div>{% block content %}{% endblock %}</div>
+<footer>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 col-md-4 footer-logo-col">
+                <a href="{{ url_for('public.anasayfa_index') }}" class="logo-footer">
+                    <img src="{{ logo|media_href }}" alt="{{ alt }}">
+                </a>
+                {% if ss and ss.FooterText %}
+                <div class="footer-text">{{ ss.FooterText|safe }}</div>
+                {% endif %}
+                <ul class="soc-link">
+                    {% if ss and ss.FacebookUrl %}<li><a target="_blank" href="{{ ss.FacebookUrl }}"><i class="fab fa-facebook-f"></i></a></li>{% endif %}
+                    {% if ss and ss.InstagramUrl %}<li><a target="_blank" href="{{ ss.InstagramUrl }}"><i class="fab fa-instagram"></i></a></li>{% endif %}
+                    {% if ss and ss.YouTubeUrl %}<li><a target="_blank" href="{{ ss.YouTubeUrl }}"><i class="fab fa-youtube"></i></a></li>{% endif %}
+                    {% if ss and ss.TwitterUrl %}<li><a target="_blank" href="{{ ss.TwitterUrl }}"><i class="fab fa-twitter"></i></a></li>{% endif %}
+                    {% if ss and ss.LinkedInUrl %}<li><a target="_blank" href="{{ ss.LinkedInUrl }}"><i class="fab fa-linkedin"></i></a></li>{% endif %}
+                    {% if ss and ss.WhatsAppNumber %}<li><a target="_blank" href="https://wa.me/{{ ss.WhatsAppNumber }}"><i class="fab fa-whatsapp"></i></a></li>{% endif %}
+                </ul>
+            </div>
+            <div class="col-12 col-md-4 footer-contact-col">
+                <h6>İletişim</h6>
+                <ul class="footer-contacts">
+                    <li><i class="fas fa-map-marker-alt"></i><a href="{{ url_for('public.iletisim_index') }}">Topçular, No:49, Eyüp Sultan Blv<br>34055 Eyüpsultan/İstanbul</a></li>
+                    <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:02126126565">0(212) 612-6565</a> <a href="tel:05325413124">0(532) 541 31 24</a></li>
+                    <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:05322132248">Halis SAYAR: 0(532) 213 22 48</a></li>
+                    <li><i class="fa fa-phone" aria-hidden="true"></i><a href="tel:05323574400">Nazan SÜ SAYAR: 0(532) 357 44 00</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-md-4 footer-hours-col">
+                <h6>Çalışma Saatlerimiz</h6>
+                <ul class="footer-contacts">
+                    <li><i class="fas fa-clock"></i> Pazartesi - Cuma: 08:30 - 18:00</li>
+                    <li><i class="fas fa-clock"></i> Cumartesi: 08:30 - 15:00</li>
+                    <li><i class="fas fa-clock"></i> Pazar: Kapalı</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-4"><div class="copyright">{% if ss and ss.CopyrightText %}{{ ss.CopyrightText }}{% else %}© {{ g.now_year }}. Sayar Oto. Tüm Hakları Saklıdır.{% endif %}</div></div>
+                <div class="col-8">
+                    <ul class="footer-menu">
+                        <li><a href="{{ url_for('public.anasayfa_index') }}">Anasayfa</a></li>
+                        <li><a href="{{ url_for('public.hakkimizda_index') }}">Hakkımızda</a></li>
+                        <li><a href="{{ url_for('public.urunler_index') }}">Ürünlerimiz</a></li>
+                        <li><a href="{{ url_for('public.iletisim_index') }}">İletişim</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+<a class="to-top" href="#home"><i class="fa fa-chevron-up" aria-hidden="true"></i></a>
+<script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/fancyapps/fancybox@3.5.7/dist/jquery.fancybox.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.lazy/1.7.9/jquery.lazy.min.js"></script>
+<script src="/Content/assets/js/slick.min.js"></script>
+<script src="/Content/assets/js/scripts.js"></script>
+<script>
+    function loadVideo(event) {
+        event.preventDefault();
+        var videoLink = document.querySelector('.video-link');
+        var iframe = document.getElementById('youtube-video');
+        if (iframe && videoLink) {
+            iframe.src = 'https://www.youtube-nocookie.com/embed/UFKvNKCqOUQ?start=136&autoplay=1';
+            iframe.style.display = 'block';
+            videoLink.style.display = 'none';
+        }
+    }
+    var carouselStates = {};
+    function initCarousel(carouselId) {
+        if (!carouselStates[carouselId]) {
+            carouselStates[carouselId] = {
+                currentIndex: 0,
+                totalSlides: document.querySelector('[data-carousel="' + carouselId + '"] .carousel-inner').children.length
+            };
+        }
+    }
+    function moveCarousel(carouselId, direction) {
+        initCarousel(carouselId);
+        var state = carouselStates[carouselId];
+        var carousel = document.querySelector('[data-carousel="' + carouselId + '"]');
+        var inner = carousel.querySelector('.carousel-inner');
+        var indicators = carousel.querySelectorAll('.carousel-indicator');
+        state.currentIndex += direction;
+        if (state.currentIndex < 0) state.currentIndex = state.totalSlides - 1;
+        else if (state.currentIndex >= state.totalSlides) state.currentIndex = 0;
+        inner.style.transform = 'translateX(-' + (state.currentIndex * 100) + '%)';
+        indicators.forEach(function(indicator, index) {
+            indicator.classList.toggle('active', index === state.currentIndex);
+        });
+    }
+    function goToSlide(carouselId, slideIndex) {
+        initCarousel(carouselId);
+        var state = carouselStates[carouselId];
+        var carousel = document.querySelector('[data-carousel="' + carouselId + '"]');
+        var inner = carousel.querySelector('.carousel-inner');
+        var indicators = carousel.querySelectorAll('.carousel-indicator');
+        state.currentIndex = slideIndex;
+        inner.style.transform = 'translateX(-' + (state.currentIndex * 100) + '%)';
+        indicators.forEach(function(indicator, index) {
+            indicator.classList.toggle('active', index === state.currentIndex);
+        });
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('[data-carousel]').forEach(function(carousel) {
+            initCarousel(carousel.getAttribute('data-carousel'));
+        });
+        initProductDescToggles();
+    });
+    function initProductDescToggles() {
+        document.querySelectorAll('.product-desc').forEach(function(desc) {
+            var descId = desc.getAttribute('data-desc-id');
+            var toggleBtn = document.querySelector('.product-desc-toggle[data-target="' + descId + '"]');
+            if (!toggleBtn) return;
+            var originalHeight = desc.clientHeight;
+            desc.classList.add('expanded');
+            var expandedHeight = desc.clientHeight;
+            desc.classList.remove('expanded');
+            if (expandedHeight > originalHeight + 5) {
+                toggleBtn.style.display = 'block';
+                toggleBtn.addEventListener('click', function() {
+                    var isExpanded = desc.classList.contains('expanded');
+                    if (isExpanded) {
+                        desc.classList.remove('expanded');
+                        toggleBtn.querySelector('.toggle-text').textContent = 'Devamını Oku';
+                    } else {
+                        desc.classList.add('expanded');
+                        toggleBtn.querySelector('.toggle-text').textContent = 'Daha Az Göster';
+                    }
+                });
+            }
+        });
+    }
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

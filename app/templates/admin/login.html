@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Giriş | Sayar Oto</title>
+    <link rel="icon" type="image/png" href="/Content/admin/img/favicon.png">
+    <link rel="stylesheet" href="https://site-assets.fontawesome.com/releases/v6.2.1/css/all.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; min-height: 100vh; display: flex; overflow: hidden; }
+        .login-left { flex: 1; background: linear-gradient(135deg, #8B0000 0%, #DC143C 50%, #FF6347 100%); position: relative; display: none; overflow: hidden; }
+        @media (min-width: 992px) { .login-left { display: flex; flex-direction: column; align-items: center; justify-content: center; } }
+        .login-logo-container { position: relative; z-index: 10; text-align: center; padding: 60px 40px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
+        .login-logo-box { background: rgba(255,255,255,0.95); border-radius: 24px; padding: 40px 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .login-logo-container img { max-width: 320px; width: 100%; height: auto; display: block; }
+        .login-right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #f8f9fa; min-height: 100vh; }
+        @media (min-width: 992px) { .login-right { flex: 0 0 50%; max-width: 50%; } }
+        .login-container { background: #fff; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); padding: 50px 40px; width: 100%; max-width: 450px; }
+        .login-header { text-align: center; margin-bottom: 40px; }
+        .login-header h1 { color: #2d3748; font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+        .login-header p { color: #718096; font-size: 15px; }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 8px; color: #2d3748; font-weight: 600; font-size: 14px; }
+        .form-control { width: 100%; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px; font-size: 15px; }
+        .form-control:focus { outline: none; border-color: #DC143C; box-shadow: 0 0 0 4px rgba(220,20,60,0.1); }
+        .forgot-password { text-align: right; margin-bottom: 24px; }
+        .forgot-password a { color: #DC143C; font-size: 14px; text-decoration: none; }
+        .btn-login { width: 100%; padding: 16px; background: linear-gradient(135deg, #DC143C 0%, #FF6347 100%); color: #fff; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .alert { padding: 14px 18px; border-radius: 12px; margin-bottom: 24px; font-size: 14px; border-left: 4px solid; }
+        .alert-danger { background: rgba(220,20,60,0.1); border-left-color: #DC143C; color: #8B0000; }
+        .default-info { text-align: center; margin-top: 24px; padding-top: 24px; border-top: 1px solid #e2e8f0; font-size: 13px; color: #718096; }
+        .default-info strong { color: #DC143C; }
+    </style>
+</head>
+<body>
+    <div class="login-left">
+        <div class="login-logo-container"><div class="login-logo-box">
+            <img src="/Content/assets/img/logo.png" alt="Sayar Oto Logo" />
+        </div></div>
+    </div>
+    <div class="login-right">
+        <div class="login-container">
+            <div class="login-header"><h1>Hoş Geldiniz</h1><p>Yönetim paneline erişmek için giriş yapın</p></div>
+            {% if message and message.success %}
+            <div class="alert alert-{{ message.style }}"><strong>{{ message.alert }}!</strong> {{ message.info|safe }}</div>
+            {% endif %}
+            <form method="post" action="/Admin/Login/Index">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+                <div class="form-group"><label for="Username">Kullanıcı Adı</label>
+                    <input type="text" id="Username" name="Username" class="form-control" placeholder="Kullanıcı adınızı girin" required autofocus /></div>
+                <div class="form-group"><label for="Password">Şifre</label>
+                    <input type="password" id="Password" name="Password" class="form-control" placeholder="Şifrenizi girin" required /></div>
+                <div class="forgot-password"><a href="#">Şifremi Unuttum?</a></div>
+                <button type="submit" class="btn-login"><i class="fa-solid fa-right-to-bracket"></i> Giriş Yap</button>
+            </form>
+            <div class="default-info"><p>Varsayılan: <strong>admin / 123</strong></p></div>
+        </div>
+    </div>
+</body>
+</html>

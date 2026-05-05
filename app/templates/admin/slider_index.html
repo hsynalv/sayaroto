@@ -1,0 +1,18 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Slider{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-list.css" />{% endblock %}
+{% block content %}
+<div class="page-content">
+  <div class="page-header d-flex justify-content-between"><h1>Slider</h1><a href="/Admin/Slider/Add" class="btn btn-success">Yeni Slider</a></div>
+  <div class="admin-card table-responsive">
+    <table class="table"><thead><tr><th>ID</th><th>Başlık</th><th>Aktif</th><th>Sıra</th><th></th></tr></thead>
+    <tbody>
+      {% for s in sliders %}
+      <tr><td>{{ s.ID }}</td><td>{{ s.Title }}</td><td>{{ s.isActive }}</td><td>{{ s.OrderNo }}</td>
+        <td><a class="btn btn-xs btn-primary" href="/Admin/Slider/Update/{{ s.ID }}">Düzenle</a>
+            <a class="btn btn-xs btn-danger" href="/Admin/Slider/Delete/{{ s.ID }}" onclick="return confirm('Silinsin mi?');">Sil</a></td></tr>
+      {% else %}<tr><td colspan="5">Kayıt yok</td></tr>{% endfor %}
+    </tbody></table>
+  </div>
+</div>
+{% endblock %}

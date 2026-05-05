@@ -1,0 +1,22 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Mesaj #{{ model.ID }}{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content">
+  <div class="page-header d-flex justify-content-between align-items-center">
+    <h1>Mesaj detayı</h1>
+    <a href="/Admin/ContactMessages/Index" class="btn btn-default">Listeye dön</a>
+  </div>
+  <div class="admin-card" style="padding:20px;">
+    <p><strong>ID:</strong> {{ model.ID }}</p>
+    <p><strong>Tarih:</strong> {{ model.addDateTime }}</p>
+    <p><strong>Ad:</strong> {{ model.Name }} {{ model.LastName or '' }}</p>
+    <p><strong>Telefon:</strong> {{ model.Phone or '-' }}</p>
+    <p><strong>E-posta:</strong> {{ model.Email }}</p>
+    <p><strong>Okundu:</strong> {% if model.IsRead %}Evet ({{ model.ReadDateTime }}){% else %}Hayır{% endif %}</p>
+    <hr />
+    <p><strong>Mesaj</strong></p>
+    <div class="well">{{ model.Message }}</div>
+  </div>
+</div>
+{% endblock %}

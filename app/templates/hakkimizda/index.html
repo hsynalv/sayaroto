@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% set bu = seo_base() %}
+{% set current = bu + '/Hakkimizda' %}
+{% set page_title = (model.m_title if model and model.m_title else 'Hakkımızda - Sayar Oto') %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta %}
+<meta name="description" content="{{ (model.m_description if model and model.m_description else 'Sayar Oto hakkında')|e }}">
+{% if model and model.m_keywords %}<link rel="keywords" content="{{ model.m_keywords|e }}" />{% endif %}
+{% if model and model.m_canonicallink %}<link rel="canonical" href="{{ model.m_canonicallink|e }}" />{% else %}<link rel="canonical" href="{{ current|e }}" />{% endif %}
+{% endblock %}
+{% block social %}
+<meta property="og:type" content="website"><meta property="og:url" content="{{ current|e }}">
+<meta property="og:title" content="{{ page_title|e }}"><meta property="og:description" content="{{ (model.m_description if model and model.m_description else '')|e }}">
+<meta property="og:image" content="{{ bu }}{% if model and model.HeroImage %}{{ model.HeroImage|media_href }}{% else %}/Content/assets/img/logo.png{% endif %}">
+<meta property="og:site_name" content="Sayar Oto"><meta property="og:locale" content="tr_TR">
+{% endblock %}
+{% block structuredData %}
+<script type="application/ld+json">{{ seo_breadcrumb(['Anasayfa|' + bu, 'Hakkımızda|' + current])|safe }}</script>
+{% endblock %}
+{% block content %}
+{% if model %}
+<div class="page-title" style="background-image: linear-gradient(334.93deg, #23033C -57.5%, #B41D22 87.13%);">
+  <div class="mask mask-page"></div><div class="container">
+    <h1 class="title-line-left">{{ model.Name }}</h1>
+    <div class="breadcrumbs"><ul><li><a href="{{ url_for('public.anasayfa_index') }}">Anasayfa</a></li><li>{{ model.Name }}</li></ul></div>
+  </div>
+</div>
+<section class="overview">
+  <div class="container"><div class="row">
+    <div class="col-12 col-md-6"><div class="overview-info">
+      <h2 class="title-line-left">{{ model.HeroTitle }}</h2>
+      <div class="overview-info-item"><h5>{{ model.HeroSubTitle }}</h5><p>{{ (model.HeroDescription or '')|replace('\n', '<br>')|safe }}</p></div>
+      <div class="overview-info-item"><h5>{{ model.MissionTitle }}</h5><p>{{ (model.MissionText or '')|replace('\n', '<br>')|safe }}</p></div>
+    </div></div>
+    <div class="col-12 col-md-6 overview-img-cover">
+      <div class="overview-img-single-full">{% if model.HeroImage %}<img src="{{ model.HeroImage|media_href }}" alt="{{ model.HeroTitle }}">{% endif %}</div>
+    </div>
+  </div></div>
+</section>
+<section class="our-history s-title-bg">
+  <div class="container"><div class="row">
+    <div class="col-12 col-sm-6"><div class="our-history-left">
+      <h2 class="title-line-left">{{ model.HistoryTitle }}</h2>
+      <div class="overview-info-item"><p>{{ (model.HistoryDescription or '')|replace('\n', '<br>')|safe }}</p></div>
+      {% if model.HistoryImage %}<div class="history-img"><img src="{{ model.HistoryImage|media_href }}" alt="{{ model.HistoryTitle }}"></div>{% endif %}
+    </div></div>
+    <div class="col-12 col-sm-6"><div class="history-info-cover">
+      {% for title, desc in [(model.TimelineItem1Title, model.TimelineItem1Description),(model.TimelineItem2Title, model.TimelineItem2Description),(model.TimelineItem3Title, model.TimelineItem3Description),(model.TimelineItem4Title, model.TimelineItem4Description)] %}
+      <div class="history-info"><h4 class="title">{{ title or '' }}</h4><p>{{ (desc or '')|replace('\n', '<br>')|safe }}</p></div>
+      {% endfor %}
+    </div></div>
+  </div></div>
+</section>
+<section class="s-counter counter-animate counter-active s-bg">
+  <div class="mask" style="background-image: url('/Content/assets/img/bg-effect-counter.svg');"></div>
+  <div class="container"><div class="row counter-cover">
+    {% for v, l in [(model.Stat1Value, model.Stat1Label),(model.Stat2Value, model.Stat2Label),(model.Stat3Value, model.Stat3Label),(model.Stat4Value, model.Stat4Label)] %}
+    <div class="col-6 col-sm-3 counter-item"><div class="counter-number"><span>{{ v or '' }}</span></div><h5>{{ l or '' }}</h5></div>
+    {% endfor %}
+  </div></div>
+</section>
+{% endif %}
+{% endblock %}

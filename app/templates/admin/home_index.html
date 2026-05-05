@@ -1,0 +1,13 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-content">
+  <div class="page-header"><h1>Dashboard <small>Özet</small></h1></div>
+  <div class="row">
+    <div class="col-sm-3"><div class="admin-card text-center"><h3>{{ total_products }}</h3><p>Toplam Ürün</p></div></div>
+    <div class="col-sm-3"><div class="admin-card text-center"><h3>{{ active_products }}</h3><p>Aktif Ürün</p></div></div>
+    <div class="col-sm-3"><div class="admin-card text-center"><h3>{{ total_sliders }}</h3><p>Toplam Slider</p></div></div>
+    <div class="col-sm-3"><div class="admin-card text-center"><h3>{{ active_sliders }}</h3><p>Aktif Slider</p></div></div>
+  </div>
+</div>
+{% endblock %}

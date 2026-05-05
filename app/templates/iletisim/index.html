@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+{% set bu = seo_base() %}
+{% set current = bu + '/İletisim' %}
+{% set page_title = (model.m_title if model and model.m_title else 'İletişim - Sayar Oto') %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta %}<meta name="description" content="{{ (model.m_description if model and model.m_description else '')|e }}">{% if model and model.m_keywords %}<link rel="keywords" content="{{ model.m_keywords|e }}" />{% endif %}{% if model and model.m_canonicallink %}<link rel="canonical" href="{{ model.m_canonicallink|e }}" />{% else %}<link rel="canonical" href="{{ current|e }}" />{% endif %}{% endblock %}
+{% block social %}
+<meta property="og:type" content="website"><meta property="og:url" content="{{ current|e }}">
+<meta property="og:title" content="{{ page_title|e }}"><meta property="og:description" content="{{ (model.m_description if model and model.m_description else '')|e }}">
+<meta property="og:image" content="{{ bu }}/Content/assets/img/logo.png"><meta property="og:site_name" content="Sayar Oto">
+{% endblock %}
+{% block structuredData %}
+<script type="application/ld+json">{{ seo_breadcrumb(['Anasayfa|' + bu, 'İletişim|' + current])|safe }}</script>
+<script type="application/ld+json">{{ seo_local()|safe }}</script>
+{% endblock %}
+{% block content %}
+{% if model %}
+<div class="page-title" style="background-image: linear-gradient(334.93deg, #23033C -57.5%, #B41D22 87.13%);">
+  <div class="mask mask-page"></div><div class="container">
+    <h1 class="title-line-left">{{ model.Name }}</h1>
+    <div class="breadcrumbs"><ul><li><a href="{{ url_for('public.anasayfa_index') }}">Anasayfa</a></li><li>{{ model.Name }}</li></ul></div>
+  </div>
+</div>
+<section class="page-contacts">
+  <div class="container">
+    <h2 class="title-line-left">{{ model.FormTitle }}</h2>
+    <div class="row">
+      <div class="col-12 col-sm-8">
+        <form id="contactform" action="{{ url_for('public.iletisim_sendmail') }}" method="post" name="contactform">
+          <ul class="form-cover">
+            <li class="inp-name"><input id="name" type="text" name="name" placeholder="Ad *" required></li>
+            <li class="inp-name"><input id="last-name" type="text" name="lastName" placeholder="Soyad"></li>
+            <li class="inp-phone"><input id="phone" type="tel" name="phone" placeholder="Telefon"></li>
+            <li class="inp-email"><input id="email" type="email" name="email" placeholder="E-posta *" required></li>
+            <li class="inp-text"><textarea id="comments" name="comments" placeholder="Mesajınız *" required></textarea></li>
+          </ul>
+          <div class="checkbox-wrap"><div class="checkbox-cover">
+            <input type="checkbox" id="kvkk-check" required>
+            <p>Bu formu kullanarak verilerinizin bu web sitesi tarafından saklanması ve işlenmesini kabul etmiş olursunuz. *</p>
+          </div></div>
+          <div class="btn-form-cover"><button id="submit" type="submit" class="btn">Gönder</button></div>
+        </form>
+        <div id="message"></div>
+      </div>
+      <div class="col-12 col-sm-4 page-cont-info">
+        <div class="cont-info-item"><i class="fas fa-map-marker-alt"></i><h5>{{ model.AddressTitle }}</h5><p>{{ (model.Address or '')|replace('\n', '<br>')|safe }}</p></div>
+        <div class="cont-info-item"><i class="fa fa-phone"></i><h5>{{ model.PhoneTitle }}</h5>
+          <ul class="cont-phone">
+            {% for ph in [model.Phone1, model.Phone2, model.Phone3, model.Phone4] %}
+              {% if ph %}<li><a href="tel:{{ ph|replace(' ', '')|replace('(', '')|replace(')', '')|replace('-', '') }}">{{ ph }}</a></li>{% endif %}
+            {% endfor %}
+          </ul>
+        </div>
+        <div class="cont-info-item"><i class="fas fa-clock"></i><h5>{{ model.WorkingHoursTitle }}</h5>
+          <ul class="cont-email">
+            <li>{{ model.WorkingHours1 }}</li><li>{{ model.WorkingHours2 }}</li><li>{{ model.WorkingHours3 }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="s-map">{% if model.MapEmbedUrl %}<iframe src="{{ model.MapEmbedUrl|e }}" width="100%" height="450" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>{% endif %}</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "admin/admin_layout.html" %}
+{% block title %}Mail Ayarları{% endblock %}
+{% block css %}<link rel="stylesheet" href="/Content/admin/css/admin-form.css" />{% endblock %}
+{% block content %}
+<div class="page-content"><div class="page-header"><h1>Mail Ayarları</h1><small>SMTP (veritabanı + ortam değişkeni yedek)</small></div>
+<form method="post" action="/Admin/Contact/MailSettings" id="mailsettingsform" class="admin-card" style="padding:20px;">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+  <div class="form-group"><label>SMTP Host *</label><input name="SmtpHost" class="form-control" value="{{ model.SmtpHost or '' }}" required /></div>
+  <div class="form-group"><label>SMTP Port *</label><input name="SmtpPort" class="form-control" value="{{ model.SmtpPort or '' }}" type="number" required /></div>
+  <div class="form-group"><label>SSL</label>
+    <select name="SmtpEnableSsl" class="form-control">
+      <option value="true" {% if model.SmtpEnableSsl == 'true' %}selected{% endif %}>Evet</option>
+      <option value="false" {% if model.SmtpEnableSsl == 'false' %}selected{% endif %}>Hayır</option>
+    </select>
+  </div>
+  <div class="form-group"><label>SMTP Kullanıcı *</label><input name="SmtpUser" class="form-control" value="{{ model.SmtpUser or '' }}" required /></div>
+  <div class="form-group"><label>SMTP Şifre</label><input type="password" name="SmtpPassword" id="smtpPassword" class="form-control" value="{{ model.SmtpPassword or '' }}" placeholder="Değiştirmek için doldurun" />
+    <small>Boş bırakılırsa mevcut şifre korunur.</small></div>
+  <div class="form-group"><label>Gönderen (From) *</label><input name="SmtpFrom" class="form-control" value="{{ model.SmtpFrom or '' }}" required /></div>
+  <div class="form-group"><label>Alıcı (To) *</label><input name="SmtpTo" class="form-control" value="{{ model.SmtpTo or '' }}" required /></div>
+  <button type="submit" class="btn btn-success">Kaydet</button>
+</form></div>
+{% endblock %}
+{% block scripts %}
+<script>
+function togglePassword(id){var i=document.getElementById(id);i.type=i.type==='password'?'text':'password';}
+</script>
+{% endblock %}
