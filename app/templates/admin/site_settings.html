@@ -5,22 +5,26 @@
 <div class="page-content"><div class="page-header"><h1>Site Ayarları</h1></div>
 <form method="post" action="/Admin/SiteSettings/Index" enctype="multipart/form-data" class="admin-card" style="padding:20px;">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
-  <div class="form-group"><label>Logo (dosya)</label>
+  <h5>Logo ve favicon</h5>
+  <div class="form-group"><label>Site logosu</label>
     {% if model.LogoPath %}<div><img src="{{ model.LogoPath|media_href }}" alt="logo" style="max-height:48px;margin-bottom:8px;" /></div>{% endif %}
     <input type="file" name="LogoFile" class="form-control" accept="image/*" /></div>
-  <div class="form-group"><label>LogoAltText</label><input name="LogoAltText" class="form-control" value="{{ model.LogoAltText or '' }}" /></div>
-  <div class="form-group"><label>Favicon (dosya, site kökü)</label>
+  <div class="form-group"><label>Logo alt metni (SEO)</label><input name="LogoAltText" class="form-control" value="{{ model.LogoAltText or '' }}" placeholder="Sayar Oto" /></div>
+  <div class="form-group"><label>Favicon</label>
     {% if model.FaviconPath %}<div><a href="{{ model.FaviconPath|media_href }}" target="_blank">{{ model.FaviconPath }}</a></div>{% endif %}
-    <input type="file" name="FaviconFile" class="form-control" /></div>
-  <div class="form-group"><label>FooterText</label><textarea name="FooterText" class="form-control" rows="2">{{ model.FooterText or '' }}</textarea></div>
-  <div class="form-group"><label>CopyrightText</label><input name="CopyrightText" class="form-control" value="{{ model.CopyrightText or '' }}" /></div>
-  <div class="form-group"><label>FacebookUrl</label><input name="FacebookUrl" class="form-control" value="{{ model.FacebookUrl or '' }}" /></div>
-  <div class="form-group"><label>InstagramUrl</label><input name="InstagramUrl" class="form-control" value="{{ model.InstagramUrl or '' }}" /></div>
-  <div class="form-group"><label>TwitterUrl</label><input name="TwitterUrl" class="form-control" value="{{ model.TwitterUrl or '' }}" /></div>
-  <div class="form-group"><label>LinkedInUrl</label><input name="LinkedInUrl" class="form-control" value="{{ model.LinkedInUrl or '' }}" /></div>
-  <div class="form-group"><label>YouTubeUrl</label><input name="YouTubeUrl" class="form-control" value="{{ model.YouTubeUrl or '' }}" /></div>
-  <div class="form-group"><label>WhatsAppNumber</label><input name="WhatsAppNumber" class="form-control" value="{{ model.WhatsAppNumber or '' }}" /></div>
-  <div class="form-group"><label>GoogleAnalyticsCode</label><textarea name="GoogleAnalyticsCode" class="form-control" rows="3">{{ model.GoogleAnalyticsCode or '' }}</textarea></div>
+    <input type="file" name="FaviconFile" class="form-control" /><small class="text-muted">Tarayıcı sekmesindeki küçük ikon</small></div>
+  <h5 style="margin-top:24px;">Footer</h5>
+  <div class="form-group"><label>Footer metni</label><textarea name="FooterText" class="form-control" rows="2">{{ model.FooterText or '' }}</textarea></div>
+  <div class="form-group"><label>Telif hakkı metni</label><input name="CopyrightText" class="form-control" value="{{ model.CopyrightText or '' }}" placeholder="© 2026 Sayar Oto" /></div>
+  <h5 style="margin-top:24px;">Sosyal medya</h5>
+  <div class="form-group"><label>Facebook adresi</label><input name="FacebookUrl" class="form-control" value="{{ model.FacebookUrl or '' }}" placeholder="https://facebook.com/..." /></div>
+  <div class="form-group"><label>Instagram adresi</label><input name="InstagramUrl" class="form-control" value="{{ model.InstagramUrl or '' }}" /></div>
+  <div class="form-group"><label>Twitter / X adresi</label><input name="TwitterUrl" class="form-control" value="{{ model.TwitterUrl or '' }}" /></div>
+  <div class="form-group"><label>LinkedIn adresi</label><input name="LinkedInUrl" class="form-control" value="{{ model.LinkedInUrl or '' }}" /></div>
+  <div class="form-group"><label>YouTube adresi</label><input name="YouTubeUrl" class="form-control" value="{{ model.YouTubeUrl or '' }}" /></div>
+  <div class="form-group"><label>WhatsApp numarası</label><input name="WhatsAppNumber" class="form-control" value="{{ model.WhatsAppNumber or '' }}" placeholder="905321234567 (ülke kodu ile, + olmadan)" /></div>
+  <h5 style="margin-top:24px;">Analitik</h5>
+  <div class="form-group"><label>Google Analytics kodu</label><textarea name="GoogleAnalyticsCode" class="form-control" rows="3" placeholder="G-XXXXXXXX veya tracking script">{{ model.GoogleAnalyticsCode or '' }}</textarea></div>
   <button type="submit" class="btn btn-success">Kaydet</button>
 </form></div>
 {% endblock %}

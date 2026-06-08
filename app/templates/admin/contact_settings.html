@@ -6,25 +6,31 @@
 <form method="post" action="/Admin/Contact/settings" class="admin-card" style="padding:20px;">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
   <input type="hidden" name="ID" value="{{ model.ID }}" />
-  <div class="form-group"><label>Ad</label><input name="Name" class="form-control" value="{{ model.Name or '' }}" /></div>
-  <input type="hidden" name="isActive" value="false" /><div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Aktif</label></div>
-  <div class="form-group"><label>m_title</label><input name="m_title" class="form-control" value="{{ model.m_title or '' }}" /></div>
-  <div class="form-group"><label>m_description</label><textarea name="m_description" class="form-control" rows="2">{{ model.m_description or '' }}</textarea></div>
-  <div class="form-group"><label>m_keywords</label><textarea name="m_keywords" class="form-control" rows="2">{{ model.m_keywords or '' }}</textarea></div>
-  <div class="form-group"><label>m_canonicallink</label><input name="m_canonicallink" class="form-control" value="{{ model.m_canonicallink or '' }}" /></div>
-  <div class="form-group"><label>FormTitle</label><input name="FormTitle" class="form-control" value="{{ model.FormTitle or '' }}" /></div>
-  <div class="form-group"><label>AddressTitle</label><input name="AddressTitle" class="form-control" value="{{ model.AddressTitle or '' }}" /></div>
-  <div class="form-group"><label>Address</label><textarea name="Address" class="form-control" rows="2">{{ model.Address or '' }}</textarea></div>
-  <div class="form-group"><label>PhoneTitle</label><input name="PhoneTitle" class="form-control" value="{{ model.PhoneTitle or '' }}" /></div>
-  <div class="form-group"><label>Phone1</label><input name="Phone1" class="form-control" value="{{ model.Phone1 or '' }}" /></div>
-  <div class="form-group"><label>Phone2</label><input name="Phone2" class="form-control" value="{{ model.Phone2 or '' }}" /></div>
-  <div class="form-group"><label>Phone3</label><input name="Phone3" class="form-control" value="{{ model.Phone3 or '' }}" /></div>
-  <div class="form-group"><label>Phone4</label><input name="Phone4" class="form-control" value="{{ model.Phone4 or '' }}" /></div>
-  <div class="form-group"><label>WorkingHoursTitle</label><input name="WorkingHoursTitle" class="form-control" value="{{ model.WorkingHoursTitle or '' }}" /></div>
-  <div class="form-group"><label>WorkingHours1</label><input name="WorkingHours1" class="form-control" value="{{ model.WorkingHours1 or '' }}" /></div>
-  <div class="form-group"><label>WorkingHours2</label><input name="WorkingHours2" class="form-control" value="{{ model.WorkingHours2 or '' }}" /></div>
-  <div class="form-group"><label>WorkingHours3</label><input name="WorkingHours3" class="form-control" value="{{ model.WorkingHours3 or '' }}" /></div>
-  <div class="form-group"><label>MapEmbedUrl</label><textarea name="MapEmbedUrl" class="form-control" rows="3">{{ model.MapEmbedUrl or '' }}</textarea></div>
+  <h5>Genel</h5>
+  <div class="form-group"><label>Sayfa adı</label><input name="Name" class="form-control" value="{{ model.Name or '' }}" /></div>
+  <input type="hidden" name="isActive" value="false" /><div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Sayfa yayında</label></div>
+  <div class="form-group"><label>SEO başlığı</label><input name="m_title" class="form-control" value="{{ model.m_title or '' }}" /></div>
+  <div class="form-group"><label>Meta açıklama</label><textarea name="m_description" class="form-control" rows="2">{{ model.m_description or '' }}</textarea></div>
+  <div class="form-group"><label>Meta anahtar kelimeler</label><textarea name="m_keywords" class="form-control" rows="2">{{ model.m_keywords or '' }}</textarea></div>
+  <div class="form-group"><label>Canonical URL</label><input name="m_canonicallink" class="form-control" value="{{ model.m_canonicallink or '' }}" /></div>
+  <h5 style="margin-top:24px;">İletişim formu</h5>
+  <div class="form-group"><label>Form başlığı</label><input name="FormTitle" class="form-control" value="{{ model.FormTitle or '' }}" placeholder="Bize Ulaşın" /></div>
+  <h5 style="margin-top:24px;">Adres</h5>
+  <div class="form-group"><label>Adres başlığı</label><input name="AddressTitle" class="form-control" value="{{ model.AddressTitle or '' }}" placeholder="Adresimiz" /></div>
+  <div class="form-group"><label>Adres metni</label><textarea name="Address" class="form-control" rows="2">{{ model.Address or '' }}</textarea></div>
+  <h5 style="margin-top:24px;">Telefonlar</h5>
+  <div class="form-group"><label>Telefon bölümü başlığı</label><input name="PhoneTitle" class="form-control" value="{{ model.PhoneTitle or '' }}" placeholder="Telefon" /></div>
+  <div class="form-group"><label>Telefon 1</label><input name="Phone1" class="form-control" value="{{ model.Phone1 or '' }}" placeholder="0(212) 612-6565" /></div>
+  <div class="form-group"><label>Telefon 2</label><input name="Phone2" class="form-control" value="{{ model.Phone2 or '' }}" /></div>
+  <div class="form-group"><label>Telefon 3</label><input name="Phone3" class="form-control" value="{{ model.Phone3 or '' }}" /></div>
+  <div class="form-group"><label>Telefon 4</label><input name="Phone4" class="form-control" value="{{ model.Phone4 or '' }}" /></div>
+  <h5 style="margin-top:24px;">Çalışma saatleri</h5>
+  <div class="form-group"><label>Çalışma saatleri başlığı</label><input name="WorkingHoursTitle" class="form-control" value="{{ model.WorkingHoursTitle or '' }}" placeholder="Çalışma Saatlerimiz" /></div>
+  <div class="form-group"><label>Pazartesi – Cuma</label><input name="WorkingHours1" class="form-control" value="{{ model.WorkingHours1 or '' }}" placeholder="08:30 - 18:00" /></div>
+  <div class="form-group"><label>Cumartesi</label><input name="WorkingHours2" class="form-control" value="{{ model.WorkingHours2 or '' }}" placeholder="08:30 - 15:00" /></div>
+  <div class="form-group"><label>Pazar</label><input name="WorkingHours3" class="form-control" value="{{ model.WorkingHours3 or '' }}" placeholder="Kapalı" /></div>
+  <h5 style="margin-top:24px;">Harita</h5>
+  <div class="form-group"><label>Google Maps embed URL</label><textarea name="MapEmbedUrl" class="form-control" rows="3" placeholder="https://www.google.com/maps/embed?pb=...">{{ model.MapEmbedUrl or '' }}</textarea></div>
   <button type="submit" class="btn btn-success">Kaydet</button>
 </form></div>
 {% endblock %}

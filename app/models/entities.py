@@ -104,7 +104,7 @@ class Hakkimizda(Base):
 
 
 class Iletisim(Base):
-    __tablename__ = _tbl("İletisims", "Iletisim")
+    __tablename__ = _tbl("İletisim", "Iletisim")
 
     ID: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     addDateTime: Mapped[datetime] = mapped_column(DateTime, nullable=False)

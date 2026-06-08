@@ -8,9 +8,9 @@
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
     <input type="hidden" name="ID" value="{{ model.ID }}" />
     <input type="hidden" name="url" value="{{ model.url or '' }}" />
-    <div class="form-group"><label>Adı</label><input class="form-control" name="Name" value="{{ model.Name or '' }}" required /></div>
+    <div class="form-group"><label>Sayfa adı</label><input class="form-control" name="Name" value="{{ model.Name or '' }}" required /></div>
     <input type="hidden" name="isActive" value="false" />
-    <div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Aktif</label></div>
+    <div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Sayfa yayında</label></div>
     <div class="form-group"><label>SEO Title</label><input class="form-control" name="m_title" value="{{ model.m_title or '' }}" /></div>
     <div class="form-group"><label>Meta Description</label><textarea class="form-control" name="m_description" rows="3">{{ model.m_description or '' }}</textarea></div>
     <div class="form-group"><label>Meta Keywords</label><textarea class="form-control" name="m_keywords" rows="2">{{ model.m_keywords or '' }}</textarea></div>

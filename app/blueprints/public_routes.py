@@ -50,6 +50,12 @@ def anasayfa_index():
     )
 
 
+@bp.route("/hakkimizda")
+@bp.route("/hakkimizda/")
+def hakkimizda_lower():
+    return redirect("/Hakkimizda")
+
+
 @bp.route("/Hakkimizda")
 @bp.route("/Hakkimizda/")
 @bp.route("/Hakkimizda/Index")
@@ -59,6 +65,12 @@ def hakkimizda_index():
     if not row:
         return redirect("/")
     return render_template("hakkimizda/index.html", model=row)
+
+
+@bp.route("/iletisim")
+@bp.route("/iletisim/")
+def iletisim_lower():
+    return redirect("/İletisim")
 
 
 @bp.route("/İletisim")
@@ -123,6 +135,12 @@ def iletisim_sendmail():
             "message": "Mesajınız başarıyla gönderildi. En kısa sürede size dönüş yapacağız.",
         }
     )
+
+
+@bp.route("/urunler")
+@bp.route("/urunler/")
+def urunler_lower():
+    return redirect("/Urunler")
 
 
 @bp.route("/Urunler")

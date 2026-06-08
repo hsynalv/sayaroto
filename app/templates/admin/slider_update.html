@@ -8,10 +8,12 @@
   <input type="hidden" name="ID" value="{{ model.ID }}" />
   <div class="form-group"><label>Başlık</label><input name="Title" class="form-control" value="{{ model.Title or '' }}" required /></div>
   <div class="form-group"><label>Alt başlık</label><input name="SubTitle" class="form-control" value="{{ model.SubTitle or '' }}" /></div>
-  <div class="form-group"><label>Tag</label><input name="Tag" class="form-control" value="{{ model.Tag or '' }}" /></div>
-  <div class="form-group"><label>Arka plan görseli (URL)</label><input name="url" class="form-control" placeholder="/Uploads/dosya.jpg veya https://..." value="{{ model.url or '' }}" /></div>
-  <div class="form-group"><label>Buton1</label><input name="Button1Text" class="form-control" value="{{ model.Button1Text or '' }}" /><input name="Button1Url" class="form-control" value="{{ model.Button1Url or '' }}" /></div>
-  <div class="form-group"><label>Buton2</label><input name="Button2Text" class="form-control" value="{{ model.Button2Text or '' }}" /><input name="Button2Url" class="form-control" value="{{ model.Button2Url or '' }}" /></div>
+  <div class="form-group"><label>Etiket (küçük yazı)</label><input name="Tag" class="form-control" value="{{ model.Tag or '' }}" /></div>
+  <div class="form-group"><label>Arka plan görseli</label><input name="url" class="form-control" placeholder="/Uploads/dosya.jpg veya https://..." value="{{ model.url or '' }}" /></div>
+  <div class="form-group"><label>1. buton metni</label><input name="Button1Text" class="form-control" value="{{ model.Button1Text or '' }}" /></div>
+  <div class="form-group"><label>1. buton linki</label><input name="Button1Url" class="form-control" value="{{ model.Button1Url or '' }}" placeholder="/Urunler" /></div>
+  <div class="form-group"><label>2. buton metni</label><input name="Button2Text" class="form-control" value="{{ model.Button2Text or '' }}" /></div>
+  <div class="form-group"><label>2. buton linki</label><input name="Button2Url" class="form-control" value="{{ model.Button2Url or '' }}" placeholder="/Hakkimizda" /></div>
   <div class="form-group"><label>Sıra</label><input type="number" name="OrderNo" class="form-control" value="{{ model.OrderNo }}" /></div>
   <input type="hidden" name="isActive" value="false" />
   <div class="form-group"><label><input type="checkbox" name="isActive" value="true" {% if model.isActive %}checked{% endif %} /> Aktif</label></div>

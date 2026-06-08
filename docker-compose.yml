@@ -11,6 +11,7 @@ services:
       - default
       - coolify
     labels:
+      - traefik.docker.network=coolify
       - traefik.enable=true
       - traefik.http.middlewares.sayaroto-gzip.compress=true
       - traefik.http.middlewares.sayaroto-redirect.redirectscheme.scheme=https

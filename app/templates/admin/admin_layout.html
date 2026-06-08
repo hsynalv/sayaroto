@@ -57,6 +57,38 @@
 <script src="/Content/admin/js/bootstrap.js"></script>
 <script src="/Content/admin/js/ace/ace.js"></script>
 <script src="/Content/admin/js/ace/ace.sidebar.js"></script>
+<script>
+$(function () {
+  var path = window.location.pathname.replace(/\/$/, "") || "/";
+
+  $(".menu-item.has-submenu > .menu-link.menu-toggle").on("click", function (e) {
+    e.preventDefault();
+    var $item = $(this).closest(".menu-item");
+    var wasOpen = $item.hasClass("open");
+    $(".menu-item.has-submenu").removeClass("open");
+    if (!wasOpen) {
+      $item.addClass("open");
+    }
+  });
+
+  $(".submenu-link").each(function () {
+    var href = (this.getAttribute("href") || "").replace(/\/$/, "");
+    if (href && href === path) {
+      $(this).addClass("active");
+      $(this).closest(".menu-item").addClass("open");
+    }
+  });
+
+  $("#sidebar-collapse-btn").on("click", function () {
+    $("#sidebar").toggleClass("collapsed");
+  });
+
+  $("#menu-toggler").on("click", function () {
+    $("#sidebar").toggleClass("mobile-open");
+    $("body").toggleClass("sidebar-open");
+  });
+});
+</script>
 {% block scripts %}{% endblock %}
 </body>
 </html>
