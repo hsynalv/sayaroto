@@ -1,12 +1,31 @@
-# Tek repo: statik ve yüklemeler ./www altında
 services:
   web:
     build: .
-    ports:
-      - "8000:8000"
     env_file:
       - .env
     environment:
       SAYAROTO_WWW_ROOT: /app/www
     volumes:
       - ./www:/app/www:rw
+    networks:
+      - default
+      - coolify
+    labels:
+      - traefik.enable=true
+      - traefik.http.middlewares.sayaroto-gzip.compress=true
+      - traefik.http.middlewares.sayaroto-redirect.redirectscheme.scheme=https
+      - traefik.http.routers.sayaroto-http.entrypoints=http
+      - traefik.http.routers.sayaroto-http.rule=Host(`${APP_DOMAIN}`) && PathPrefix(`/`)
+      - traefik.http.routers.sayaroto-http.middlewares=sayaroto-redirect
+      - traefik.http.routers.sayaroto-http.service=sayaroto-svc
+      - traefik.http.routers.sayaroto-https.entrypoints=https
+      - traefik.http.routers.sayaroto-https.rule=Host(`${APP_DOMAIN}`) && PathPrefix(`/`)
+      - traefik.http.routers.sayaroto-https.middlewares=sayaroto-gzip
+      - traefik.http.routers.sayaroto-https.tls=true
+      - traefik.http.routers.sayaroto-https.tls.certresolver=letsencrypt
+      - traefik.http.routers.sayaroto-https.service=sayaroto-svc
+      - traefik.http.services.sayaroto-svc.loadbalancer.server.port=8000
+
+networks:
+  coolify:
+    external: true
